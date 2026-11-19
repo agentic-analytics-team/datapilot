@@ -1,0 +1,61 @@
+customer_id,tenure_months,contract,internet_service,monthly_charges,total_charges,support_tickets,tech_support,payment_method,senior_citizen,churn
+C102764,35,One year,Fiber,95.52,3256.43,2,Yes,Electronic check,0,1
+C104767,31,Month-to-month,Fiber,81.52,2514.4,3,No,Electronic check,0,1
+C103814,26,Two year,DSL,48.66,1218.72,0,Yes,Mailed check,0,0
+C103499,3,Month-to-month,Fiber,80.31,240.93,0,Yes,Mailed check,0,1
+C102735,42,Month-to-month,None,32.59,1322.3,2,Yes,Mailed check,1,0
+C103922,2,Two year,Fiber,80.11,164.58,0,Yes,Mailed check,0,0
+C102701,14,Month-to-month,Fiber,90.27,1286.73,1,Yes,Credit card,0,0
+C101179,19,Month-to-month,None,22.3,415.1,0,No,Bank transfer,0,0
+C100932,22,Two year,Fiber,79.75,1743.55,1,No,Electronic check,1,0
+C100792,37,Month-to-month,DSL,65.6,2390.03,4,No,Credit card,0,0
+C101852,14,Two year,DSL,52.13,751.2,1,Yes,Electronic check,0,1
+C101185,72,Month-to-month,Fiber,87.27,6137.2,2,No,Bank transfer,0,1
+C101724,18,One year,None,25.25,465.2,1,Yes,Electronic check,0,0
+C104080,26,Month-to-month,None,18.0,452.24,5,No,Bank transfer,0,1
+C103823,14,Month-to-month,DSL,50.89,691.25,0,No,Bank transfer,0,0
+C104054,10,Month-to-month,Fiber,73.36,757.52,1,No,Electronic check,0,1
+C102721,51,Two year,DSL,50.58,2634.71,0,No,Mailed check,0,0
+C103903,14,Month-to-month,Fiber,90.46,1238.46,1,No,Mailed check,0,1
+C101865,47,Month-to-month,Fiber,85.25,4243.41,0,Yes,Electronic check,1,1
+C100759,48,Month-to-month,None,38.24,1852.05,2,No,Bank transfer,1,0
+C102416,67,Month-to-month,None,18.48,1273.98,0,No,Credit card,0,0
+C103670,27,Two year,None,27.19,729.55,4,Yes,Electronic check,0,0
+C104838,20,Month-to-month,None,34.17,651.37,1,No,Mailed check,0,0
+C103090,31,Month-to-month,DSL,68.97,2152.91,1,No,Electronic check,0,0
+C101546,17,Two year,None,24.8,419.54,1,No,Credit card,0,0
+C101132,20,Month-to-month,DSL,68.59,1365.09,3,Yes,Electronic check,1,1
+C104703,18,Two year,DSL,52.67,970.21,1,Yes,Electronic check,0,0
+C104494,3,One year,None,28.15,80.58,1,Yes,Electronic check,0,0
+C102775,15,Month-to-month,DSL,55.5,815.83,0,No,Bank transfer,0,0
+C103185,2,Month-to-month,DSL,53.33,104.0,0,Yes,Credit card,0,0
+C101213,26,Two year,None,27.93,750.14,1,Yes,Electronic check,0,0
+C103289,5,Month-to-month,DSL,54.21,278.9,1,Yes,Mailed check,0,0
+C100763,48,One year,Fiber,82.43,4047.41,2,No,Mailed check,0,1
+C101216,33,Month-to-month,Fiber,85.15,2830.29,1,Yes,Mailed check,0,0
+C100348,20,Two year,Fiber,71.07,1373.36,2,No,Mailed check,0,0
+C102982,72,Month-to-month,DSL,56.6,4012.24,0,Yes,Electronic check,0,0
+C102916,34,One year,Fiber,84.4,2752.87,1,No,Bank transfer,0,0
+C102971,5,Month-to-month,Fiber,87.83,427.1,1,No,Electronic check,0,1
+C101355,7,Month-to-month,Fiber,87.58,612.94,0,Yes,Electronic check,1,1
+C102330,15,Two year,DSL,72.57,1054.56,2,Yes,Mailed check,1,1
+C101513,72,One year,None,27.87,2047.23,1,No,Electronic check,0,0
+C102181,42,One year,Fiber,88.76,3879.01,2,No,Credit card,0,0
+C103347,14,Two year,None,18.0,256.07,3,No,Mailed check,0,0
+C101660,9,Month-to-month,DSL,55.77,494.62,2,No,Credit card,0,1
+C104377,11,One year,DSL,45.69,493.92,0,No,Bank transfer,0,0
+C100804,5,Month-to-month,DSL,47.23,231.54,1,No,Electronic check,0,1
+C101441,22,One year,None,24.84,546.61,0,Yes,Bank transfer,0,1
+C101094,21,One year,Fiber,84.49,1844.19,2,No,Electronic check,0,1
+C103988,15,Two year,Fiber,101.45,1595.94,0,No,Electronic check,0,0
+C103705,14,One year,None,30.92,435.68,2,No,Electronic check,0,0
+C103743,4,Month-to-month,DSL,48.97,192.04,0,No,Electronic check,0,1
+C103271,3,Two year,DSL,53.07,157.92,3,Yes,Bank transfer,0,0
+C101453,41,Month-to-month,None,18.0,747.74,2,Yes,Mailed check,0,1
+C102513,3,One year,DSL,60.53,188.76,0,No,Electronic check,0,1
+C102000,30,Month-to-month,Fiber,72.77,2074.39,3,Yes,Credit card,0,0
+C104133,40,Month-to-month,DSL,49.66,1935.18,0,Yes,Mailed check,0,0
+C104077,3,Two year,Fiber,94.63,288.67,0,Yes,Bank transfer,0,1
+C100988,72,Month-to-month,DSL,40.88,2803.2,0,Yes,Electronic check,1,0
+C101621,16,Two year,DSL,58.35,928.12,0,No,Electronic check,0,0
+C104198,20,Month-to-month,Fiber,77.53,1540.62,4,Yes,Bank transfer,0,0

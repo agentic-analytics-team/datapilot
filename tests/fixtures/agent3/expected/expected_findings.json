@@ -1,0 +1,46 @@
+{
+  "churn": {
+    "planted_top_drivers": [
+      "tenure_months",
+      "contract",
+      "monthly_charges",
+      "support_tickets",
+      "internet_service"
+    ],
+    "planted_collinearity": [
+      "total_charges"
+    ],
+    "min_roc_auc": 0.78,
+    "best_model_should_beat_baseline_or_tie": true
+  },
+  "sales": {
+    "planted_top_drivers": [
+      "store_size_sqft",
+      "stockout_rate",
+      "marketing_spend_k",
+      "competitor_nearby",
+      "promo_days"
+    ],
+    "planted_finding": "Q2-2024 revenue dip driven by stockouts, competitor openings and cut marketing",
+    "min_r2": 0.95
+  },
+  "segments": {
+    "expected_k": 4,
+    "acceptable_k_range": [
+      3,
+      5
+    ],
+    "note": "silhouette alone favours k=2 (~0.375); agent must justify its k using multiple metrics + cluster profiles",
+    "ground_truth_file": "tests/fixtures/agent3/data/segments_truth.csv",
+    "min_silhouette_at_chosen_k": 0.2,
+    "min_adjusted_rand_index_at_k4": 0.6
+  },
+  "demand": {
+    "weekly_period": 7,
+    "has_trend": true,
+    "promo_lift_positive": true,
+    "max_mape_best_model": 0.11,
+    "must_beat_baseline": "seasonal_naive (MAPE ~0.125 on 90-day holdout)",
+    "test_horizon_days": 90
+  }
+}

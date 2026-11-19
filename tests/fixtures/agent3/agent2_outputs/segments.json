@@ -1,0 +1,136 @@
+{
+  "agent": "analysis_planning",
+  "schema_version": "1.0",
+  "analysis_plan": [
+    {
+      "step": 1,
+      "id": "eda_overview",
+      "type": "eda",
+      "description": "Distributions, skewness, correlations",
+      "params": {}
+    },
+    {
+      "step": 2,
+      "id": "preprocess_remaining",
+      "type": "preprocessing",
+      "description": "log1p skewed monetary features, standard scale",
+      "params": {}
+    },
+    {
+      "step": 3,
+      "id": "choose_k",
+      "type": "model_training",
+      "description": "Evaluate k=2..8 via silhouette, Davies-Bouldin, Calinski-Harabasz, elbow",
+      "params": {}
+    },
+    {
+      "step": 4,
+      "id": "train_models",
+      "type": "model_training",
+      "description": "Fit KMeans, GaussianMixture, Agglomerative at chosen k",
+      "params": {}
+    },
+    {
+      "step": 5,
+      "id": "profile_clusters",
+      "type": "evaluation",
+      "description": "Per-cluster feature means, sizes, and distinguishing features",
+      "params": {}
+    },
+    {
+      "step": 6,
+      "id": "viz",
+      "type": "visualization",
+      "description": "Elbow/silhouette, PCA scatter, cluster profile heatmap",
+      "params": {}
+    }
+  ],
+  "statistical_techniques": [
+    {
+      "name": "spearman_correlation",
+      "variables": [
+        "recency_days",
+        "frequency",
+        "total_spend"
+      ],
+      "hypothesis": "Behavioral features are correlated"
+    },
+    {
+      "name": "kruskal_wallis",
+      "variables": [
+        "total_spend",
+        "cluster"
+      ],
+      "hypothesis": "Spend differs across clusters"
+    }
+  ],
+  "ml_algorithms": [
+    {
+      "name": "kmeans",
+      "role": "baseline"
+    },
+    {
+      "name": "gaussian_mixture",
+      "role": "candidate"
+    },
+    {
+      "name": "agglomerative",
+      "role": "candidate"
+    }
+  ],
+  "preprocessing_steps": [
+    {
+      "step": "drop_duplicates",
+      "applied": true
+    },
+    {
+      "step": "remove_invalid_recency",
+      "applied": true
+    },
+    {
+      "step": "impute_derived",
+      "columns": [
+        "avg_order_value"
+      ],
+      "applied": true
+    },
+    {
+      "step": "log1p",
+      "columns": [
+        "total_spend",
+        "avg_order_value",
+        "frequency"
+      ],
+      "applied": false
+    },
+    {
+      "step": "standard_scale",
+      "columns": [
+        "recency_days",
+        "frequency",
+        "total_spend",
+        "avg_order_value",
+        "category_diversity",
+        "discount_usage_rate",
+        "tenure_months",
+        "support_contacts"
+      ],
+      "applied": false
+    }
+  ],
+  "evaluation_metrics": {
+    "primary": "silhouette",
+    "secondary": [
+      "davies_bouldin",
+      "calinski_harabasz"
+    ],
+    "k_range": [
+      2,
+      8
+    ],
+    "split": {
+      "strategy": "none"
+    },
+    "random_state": 42
+  }
+}

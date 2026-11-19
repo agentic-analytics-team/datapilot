@@ -1,0 +1,105 @@
+{
+  "agent": "business_data_understanding",
+  "schema_version": "1.0",
+  "business_question": "Why are customers leaving, and which customers are most likely to churn next?",
+  "business_objective": "Identify churn drivers and build a model that ranks customers by churn risk.",
+  "data_profile": {
+    "rows": 5050,
+    "columns": 11,
+    "dtypes": {
+      "customer_id": "str",
+      "tenure_months": "int64",
+      "contract": "str",
+      "internet_service": "str",
+      "monthly_charges": "float64",
+      "total_charges": "object",
+      "support_tickets": "int64",
+      "tech_support": "str",
+      "payment_method": "str",
+      "senior_citizen": "int64",
+      "churn": "int64"
+    },
+    "numeric_columns": [
+      "tenure_months",
+      "monthly_charges",
+      "support_tickets",
+      "senior_citizen",
+      "churn"
+    ],
+    "categorical_columns": [
+      "customer_id",
+      "contract",
+      "internet_service",
+      "total_charges",
+      "tech_support",
+      "payment_method"
+    ],
+    "missing_pct": {
+      "monthly_charges": 3.09
+    },
+    "duplicate_rows": 50,
+    "unique_counts": {
+      "customer_id": 5000,
+      "tenure_months": 72,
+      "contract": 3,
+      "internet_service": 3,
+      "monthly_charges": 3453,
+      "total_charges": 4902,
+      "support_tickets": 7,
+      "tech_support": 2,
+      "payment_method": 4,
+      "senior_citizen": 2,
+      "churn": 2
+    },
+    "memory_mb": 1.793
+  },
+  "data_quality_issues": [
+    {
+      "issue": "missing_values",
+      "column": "monthly_charges",
+      "count": 156,
+      "pct": 3.09,
+      "severity": "medium"
+    },
+    {
+      "issue": "duplicate_rows",
+      "column": null,
+      "count": 50,
+      "pct": 0.99,
+      "severity": "low"
+    },
+    {
+      "issue": "numeric_stored_as_text",
+      "column": "total_charges",
+      "count": 50,
+      "pct": 0.99,
+      "severity": "medium"
+    },
+    {
+      "issue": "extreme_outliers",
+      "column": "monthly_charges",
+      "count": 7,
+      "pct": 0.14,
+      "severity": "medium"
+    }
+  ],
+  "target_variable": "churn",
+  "problem_type": "classification",
+  "relevant_features": [
+    "tenure_months",
+    "contract",
+    "internet_service",
+    "monthly_charges",
+    "total_charges",
+    "support_tickets",
+    "tech_support",
+    "payment_method",
+    "senior_citizen"
+  ],
+  "excluded_columns": [
+    {
+      "column": "customer_id",
+      "reason": "identifier, not predictive"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "agent": "analysis_planning",
+  "schema_version": "1.0",
+  "analysis_plan": [
+    {
+      "step": 1,
+      "id": "eda_overview",
+      "type": "eda",
+      "description": "Summary stats and distributions",
+      "params": {}
+    },
+    {
+      "step": 2,
+      "id": "eda_trend",
+      "type": "eda",
+      "description": "Average revenue by quarter and year; isolate Q2 2024 vs Q2 2023 and Q1 2024",
+      "params": {}
+    },
+    {
+      "step": 3,
+      "id": "stat_tests",
+      "type": "statistical_test",
+      "description": "Compare Q2-2024 vs Q2-2023 revenue; test drivers (stockout, competitor, marketing)",
+      "params": {}
+    },
+    {
+      "step": 4,
+      "id": "preprocess_remaining",
+      "type": "preprocessing",
+      "description": "One-hot region/quarter, scale numerics (inside Pipeline)",
+      "params": {}
+    },
+    {
+      "step": 5,
+      "id": "train_models",
+      "type": "model_training",
+      "description": "Train baseline and candidates with 5-fold CV",
+      "params": {}
+    },
+    {
+      "step": 6,
+      "id": "evaluate",
+      "type": "evaluation",
+      "description": "Hold-out RMSE/MAE/R2, residual diagnostics",
+      "params": {}
+    },
+    {
+      "step": 7,
+      "id": "compare",
+      "type": "evaluation",
+      "description": "Rank models, report feature importance and driver effect sizes",
+      "params": {}
+    },
+    {
+      "step": 8,
+      "id": "viz",
+      "type": "visualization",
+      "description": "Revenue by quarter, driver scatter plots, residuals, importances",
+      "params": {}
+    }
+  ],
+  "statistical_techniques": [
+    {
+      "name": "t_test_welch",
+      "variables": [
+        "revenue_k",
+        "q2_2024_vs_q2_2023"
+      ],
+      "hypothesis": "Q2-2024 mean revenue is lower than Q2-2023"
+    },
+    {
+      "name": "pearson_correlation",
+      "variables": [
+        "revenue_k",
+        "stockout_rate"
+      ],
+      "hypothesis": "Stockouts reduce revenue"
+    },
+    {
+      "name": "t_test_welch",
+      "variables": [
+        "revenue_k",
+        "competitor_nearby"
+      ],
+      "hypothesis": "Stores with a nearby competitor earn less"
+    },
+    {
+      "name": "anova_oneway",
+      "variables": [
+        "revenue_k",
+        "region"
+      ],
+      "hypothesis": "Revenue differs across regions"
+    },
+    {
+      "name": "vif",
+      "variables": [
+        "store_size_sqft",
+        "marketing_spend_k",
+        "avg_price_index",
+        "promo_days",
+        "stockout_rate",
+        "foot_traffic"
+      ],
+      "hypothesis": "Multicollinearity among numeric features"
+    }
+  ],
+  "ml_algorithms": [
+    {
+      "name": "linear_regression",
+      "role": "baseline"
+    },
+    {
+      "name": "ridge",
+      "role": "candidate"
+    },
+    {
+      "name": "random_forest",
+      "role": "candidate"
+    },
+    {
+      "name": "lightgbm",
+      "role": "candidate"
+    }
+  ],
+  "preprocessing_steps": [
+    {
+      "step": "drop_duplicates",
+      "applied": true
+    },
+    {
+      "step": "impute_store_median",
+      "applied": true
+    },
+    {
+      "step": "fix_outliers",
+      "columns": [
+        "revenue_k"
+      ],
+      "applied": true
+    },
+    {
+      "step": "one_hot_encode",
+      "columns": [
+        "region",
+        "quarter"
+      ],
+      "applied": false
+    },
+    {
+      "step": "standard_scale",
+      "columns": [
+        "store_size_sqft",
+        "marketing_spend_k",
+        "avg_price_index",
+        "promo_days",
+        "stockout_rate",
+        "foot_traffic"
+      ],
+      "applied": false
+    }
+  ],
+  "evaluation_metrics": {
+    "primary": "rmse",
+    "secondary": [
+      "mae",
+      "r2",
+      "mape"
+    ],
+    "cv": {
+      "strategy": "kfold",
+      "folds": 5
+    },
+    "split": {
+      "strategy": "random",
+      "test_size": 0.2
+    },
+    "random_state": 42
+  }
+}

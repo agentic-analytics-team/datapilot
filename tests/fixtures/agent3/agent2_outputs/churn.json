@@ -1,0 +1,185 @@
+{
+  "agent": "analysis_planning",
+  "schema_version": "1.0",
+  "analysis_plan": [
+    {
+      "step": 1,
+      "id": "eda_overview",
+      "type": "eda",
+      "description": "Summary stats, distributions, class balance, missingness",
+      "params": {}
+    },
+    {
+      "step": 2,
+      "id": "eda_target",
+      "type": "eda",
+      "description": "Churn rate by contract, internet_service, payment_method",
+      "params": {}
+    },
+    {
+      "step": 3,
+      "id": "stat_tests",
+      "type": "statistical_test",
+      "description": "Test association of each categorical and numeric feature with churn",
+      "params": {}
+    },
+    {
+      "step": 4,
+      "id": "collinearity",
+      "type": "statistical_test",
+      "description": "Check VIF; total_charges expected to correlate with tenure*monthly",
+      "params": {}
+    },
+    {
+      "step": 5,
+      "id": "preprocess_remaining",
+      "type": "preprocessing",
+      "description": "One-hot encode categoricals, scale numerics (inside Pipeline)",
+      "params": {}
+    },
+    {
+      "step": 6,
+      "id": "train_models",
+      "type": "model_training",
+      "description": "Train baseline and candidates with stratified CV",
+      "params": {}
+    },
+    {
+      "step": 7,
+      "id": "evaluate",
+      "type": "evaluation",
+      "description": "Hold-out metrics, confusion matrix, ROC and PR curves",
+      "params": {}
+    },
+    {
+      "step": 8,
+      "id": "compare",
+      "type": "evaluation",
+      "description": "Rank models on primary metric, justify the best",
+      "params": {}
+    },
+    {
+      "step": 9,
+      "id": "viz",
+      "type": "visualization",
+      "description": "Churn by segment, correlation heatmap, importances, ROC/PR, confusion matrix",
+      "params": {}
+    }
+  ],
+  "statistical_techniques": [
+    {
+      "name": "chi_square_independence",
+      "variables": [
+        "contract",
+        "churn"
+      ],
+      "hypothesis": "Contract type is associated with churn"
+    },
+    {
+      "name": "chi_square_independence",
+      "variables": [
+        "internet_service",
+        "churn"
+      ],
+      "hypothesis": "Internet service type is associated with churn"
+    },
+    {
+      "name": "mann_whitney_u",
+      "variables": [
+        "tenure_months",
+        "churn"
+      ],
+      "hypothesis": "Tenure differs between churned and retained"
+    },
+    {
+      "name": "t_test_welch",
+      "variables": [
+        "monthly_charges",
+        "churn"
+      ],
+      "hypothesis": "Monthly charges differ between churned and retained"
+    },
+    {
+      "name": "vif",
+      "variables": [
+        "tenure_months",
+        "monthly_charges",
+        "total_charges",
+        "support_tickets",
+        "senior_citizen"
+      ],
+      "hypothesis": "Multicollinearity among numeric features"
+    }
+  ],
+  "ml_algorithms": [
+    {
+      "name": "logistic_regression",
+      "role": "baseline"
+    },
+    {
+      "name": "random_forest",
+      "role": "candidate"
+    },
+    {
+      "name": "xgboost",
+      "role": "candidate"
+    }
+  ],
+  "preprocessing_steps": [
+    {
+      "step": "drop_duplicates",
+      "applied": true
+    },
+    {
+      "step": "impute_median",
+      "applied": true
+    },
+    {
+      "step": "winsorize",
+      "columns": [
+        "monthly_charges"
+      ],
+      "applied": true
+    },
+    {
+      "step": "one_hot_encode",
+      "columns": [
+        "contract",
+        "internet_service",
+        "tech_support",
+        "payment_method"
+      ],
+      "applied": false
+    },
+    {
+      "step": "standard_scale",
+      "columns": [
+        "tenure_months",
+        "monthly_charges",
+        "total_charges",
+        "support_tickets",
+        "senior_citizen"
+      ],
+      "applied": false
+    }
+  ],
+  "evaluation_metrics": {
+    "primary": "roc_auc",
+    "secondary": [
+      "f1",
+      "precision",
+      "recall",
+      "pr_auc",
+      "accuracy"
+    ],
+    "cv": {
+      "strategy": "stratified_kfold",
+      "folds": 5
+    },
+    "split": {
+      "strategy": "stratified",
+      "test_size": 0.2
+    },
+    "random_state": 42
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "business_objective": "Compare regional revenue totals and the association between spend and revenue",
+  "problem_type": "descriptive",
+  "target_variable": null,
+  "feature_columns": ["region", "spend", "revenue"],
+  "analytical_approach": {
+    "primary_method": "Regional aggregation and Pearson correlation",
+    "justification": "Answer the question directly using observed values"
+  },
+  "preprocessing_steps": [],
+  "analysis_steps": [
+    {
+      "step_id": "A1", "name": "Revenue by region", "action": "group_aggregation",
+      "inputs": ["region", "revenue"], "parameters": {"group_by": "region", "agg": "sum"},
+      "reason": "Compare totals", "expected_output": "A table of regional revenue", "depends_on": []
+    },
+    {
+      "step_id": "A2", "name": "Regional revenue chart", "action": "generate_visualization",
+      "inputs": ["A1"], "parameters": {"chart_type": "bar", "x": "region", "y": "revenue"},
+      "reason": "Show the comparison", "expected_output": "A regional bar chart", "depends_on": ["A1"]
+    },
+    {
+      "step_id": "A3", "name": "Spend and revenue association", "action": "correlation_analysis",
+      "inputs": ["spend", "revenue"], "parameters": {"method": "pearson"},
+      "reason": "Measure association", "expected_output": "Correlation coefficient and p-value", "depends_on": []
+    }
+  ],
+  "candidate_algorithms": [],
+  "status": "ready"
+}

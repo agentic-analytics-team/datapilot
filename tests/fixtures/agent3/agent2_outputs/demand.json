@@ -1,0 +1,151 @@
+{
+  "agent": "analysis_planning",
+  "schema_version": "1.0",
+  "analysis_plan": [
+    {
+      "step": 1,
+      "id": "eda_overview",
+      "type": "eda",
+      "description": "Series plot, missing dates check, summary stats",
+      "params": {
+        "time_column": "date"
+      }
+    },
+    {
+      "step": 2,
+      "id": "decompose",
+      "type": "statistical_test",
+      "description": "Seasonal decomposition (weekly period=7)",
+      "params": {}
+    },
+    {
+      "step": 3,
+      "id": "stationarity",
+      "type": "statistical_test",
+      "description": "ADF test; difference if needed; ACF/PACF",
+      "params": {}
+    },
+    {
+      "step": 4,
+      "id": "train_models",
+      "type": "model_training",
+      "description": "Fit seasonal naive baseline, Holt-Winters, SARIMAX with exogenous, gradient boosting on lag features",
+      "params": {}
+    },
+    {
+      "step": 5,
+      "id": "evaluate",
+      "type": "evaluation",
+      "description": "Temporal hold-out of last 90 days; rolling-origin CV",
+      "params": {}
+    },
+    {
+      "step": 6,
+      "id": "forecast",
+      "type": "evaluation",
+      "description": "Produce forecast with intervals (where supported)",
+      "params": {}
+    },
+    {
+      "step": 7,
+      "id": "viz",
+      "type": "visualization",
+      "description": "Decomposition, forecast vs actual, residuals, ACF",
+      "params": {}
+    }
+  ],
+  "statistical_techniques": [
+    {
+      "name": "seasonal_decomposition",
+      "variables": [
+        "daily_units"
+      ],
+      "hypothesis": "Series has weekly seasonality (period 7)"
+    },
+    {
+      "name": "adf_stationarity",
+      "variables": [
+        "daily_units"
+      ],
+      "hypothesis": "Series is non-stationary (trend)"
+    },
+    {
+      "name": "mann_whitney_u",
+      "variables": [
+        "daily_units",
+        "promo_flag"
+      ],
+      "hypothesis": "Promo days have higher demand"
+    }
+  ],
+  "ml_algorithms": [
+    {
+      "name": "seasonal_naive",
+      "role": "baseline"
+    },
+    {
+      "name": "holt_winters",
+      "role": "candidate"
+    },
+    {
+      "name": "sarimax",
+      "role": "candidate"
+    },
+    {
+      "name": "gradient_boosting",
+      "role": "candidate",
+      "notes": "lag/rolling features, time-aware"
+    }
+  ],
+  "preprocessing_steps": [
+    {
+      "step": "reindex_daily",
+      "applied": true
+    },
+    {
+      "step": "interpolate_missing",
+      "applied": true
+    },
+    {
+      "step": "outlier_rolling_median",
+      "columns": [
+        "daily_units"
+      ],
+      "applied": true
+    },
+    {
+      "step": "make_lag_features",
+      "columns": [
+        "daily_units"
+      ],
+      "params": {
+        "lags": [
+          1,
+          7,
+          14,
+          28
+        ]
+      },
+      "applied": false
+    }
+  ],
+  "evaluation_metrics": {
+    "primary": "mape",
+    "secondary": [
+      "rmse",
+      "mae",
+      "smape"
+    ],
+    "cv": {
+      "strategy": "time_series_split",
+      "folds": 4
+    },
+    "split": {
+      "strategy": "temporal",
+      "test_horizon_days": 90
+    },
+    "time_column": "date",
+    "frequency": "D",
+    "random_state": 42
+  }
+}

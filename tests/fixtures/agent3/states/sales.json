@@ -1,0 +1,319 @@
+{
+  "run_id": "fx-sales",
+  "scenario": "sales",
+  "user_input": {
+    "business_question": "Why did sales drop in Q2 2024?",
+    "dataset_path": "tests/fixtures/agent3/data/sales_raw.csv"
+  },
+  "agent1_output": {
+    "agent": "business_data_understanding",
+    "schema_version": "1.0",
+    "business_question": "Why did sales drop in Q2 2024?",
+    "business_objective": "Quantify what drove the Q2 2024 revenue dip and build a model to predict monthly store revenue.",
+    "data_profile": {
+      "rows": 1461,
+      "columns": 13,
+      "dtypes": {
+        "store_id": "str",
+        "region": "str",
+        "store_size_sqft": "int64",
+        "month": "str",
+        "year": "int64",
+        "quarter": "str",
+        "marketing_spend_k": "float64",
+        "avg_price_index": "float64",
+        "promo_days": "int64",
+        "competitor_nearby": "int64",
+        "stockout_rate": "float64",
+        "foot_traffic": "float64",
+        "revenue_k": "float64"
+      },
+      "numeric_columns": [
+        "store_size_sqft",
+        "year",
+        "marketing_spend_k",
+        "avg_price_index",
+        "promo_days",
+        "competitor_nearby",
+        "stockout_rate",
+        "foot_traffic",
+        "revenue_k"
+      ],
+      "categorical_columns": [
+        "store_id",
+        "region",
+        "month",
+        "quarter"
+      ],
+      "missing_pct": {
+        "marketing_spend_k": 4.11,
+        "foot_traffic": 3.01
+      },
+      "duplicate_rows": 21,
+      "unique_counts": {
+        "store_id": 60,
+        "region": 12,
+        "store_size_sqft": 60,
+        "month": 24,
+        "year": 2,
+        "quarter": 4,
+        "marketing_spend_k": 1210,
+        "avg_price_index": 240,
+        "promo_days": 12,
+        "competitor_nearby": 2,
+        "stockout_rate": 632,
+        "foot_traffic": 1364,
+        "revenue_k": 1428
+      },
+      "memory_mb": 0.455
+    },
+    "data_quality_issues": [
+      {
+        "issue": "missing_values",
+        "column": "marketing_spend_k",
+        "count": 60,
+        "pct": 4.11,
+        "severity": "medium"
+      },
+      {
+        "issue": "missing_values",
+        "column": "foot_traffic",
+        "count": 44,
+        "pct": 3.01,
+        "severity": "medium"
+      },
+      {
+        "issue": "duplicate_rows",
+        "column": null,
+        "count": 21,
+        "pct": 1.44,
+        "severity": "low"
+      },
+      {
+        "issue": "inconsistent_categories",
+        "column": "region",
+        "count": 8,
+        "pct": null,
+        "severity": "low"
+      },
+      {
+        "issue": "extreme_outliers",
+        "column": "revenue_k",
+        "count": 4,
+        "pct": 0.27,
+        "severity": "medium"
+      }
+    ],
+    "target_variable": "revenue_k",
+    "problem_type": "regression",
+    "relevant_features": [
+      "region",
+      "store_size_sqft",
+      "quarter",
+      "marketing_spend_k",
+      "avg_price_index",
+      "promo_days",
+      "competitor_nearby",
+      "stockout_rate",
+      "foot_traffic"
+    ],
+    "excluded_columns": [
+      {
+        "column": "store_id",
+        "reason": "identifier"
+      },
+      {
+        "column": "month",
+        "reason": "date; use quarter/year"
+      },
+      {
+        "column": "year",
+        "reason": "kept for slicing, not as a feature"
+      }
+    ]
+  },
+  "agent2_output": {
+    "agent": "analysis_planning",
+    "schema_version": "1.0",
+    "analysis_plan": [
+      {
+        "step": 1,
+        "id": "eda_overview",
+        "type": "eda",
+        "description": "Summary stats and distributions",
+        "params": {}
+      },
+      {
+        "step": 2,
+        "id": "eda_trend",
+        "type": "eda",
+        "description": "Average revenue by quarter and year; isolate Q2 2024 vs Q2 2023 and Q1 2024",
+        "params": {}
+      },
+      {
+        "step": 3,
+        "id": "stat_tests",
+        "type": "statistical_test",
+        "description": "Compare Q2-2024 vs Q2-2023 revenue; test drivers (stockout, competitor, marketing)",
+        "params": {}
+      },
+      {
+        "step": 4,
+        "id": "preprocess_remaining",
+        "type": "preprocessing",
+        "description": "One-hot region/quarter, scale numerics (inside Pipeline)",
+        "params": {}
+      },
+      {
+        "step": 5,
+        "id": "train_models",
+        "type": "model_training",
+        "description": "Train baseline and candidates with 5-fold CV",
+        "params": {}
+      },
+      {
+        "step": 6,
+        "id": "evaluate",
+        "type": "evaluation",
+        "description": "Hold-out RMSE/MAE/R2, residual diagnostics",
+        "params": {}
+      },
+      {
+        "step": 7,
+        "id": "compare",
+        "type": "evaluation",
+        "description": "Rank models, report feature importance and driver effect sizes",
+        "params": {}
+      },
+      {
+        "step": 8,
+        "id": "viz",
+        "type": "visualization",
+        "description": "Revenue by quarter, driver scatter plots, residuals, importances",
+        "params": {}
+      }
+    ],
+    "statistical_techniques": [
+      {
+        "name": "t_test_welch",
+        "variables": [
+          "revenue_k",
+          "q2_2024_vs_q2_2023"
+        ],
+        "hypothesis": "Q2-2024 mean revenue is lower than Q2-2023"
+      },
+      {
+        "name": "pearson_correlation",
+        "variables": [
+          "revenue_k",
+          "stockout_rate"
+        ],
+        "hypothesis": "Stockouts reduce revenue"
+      },
+      {
+        "name": "t_test_welch",
+        "variables": [
+          "revenue_k",
+          "competitor_nearby"
+        ],
+        "hypothesis": "Stores with a nearby competitor earn less"
+      },
+      {
+        "name": "anova_oneway",
+        "variables": [
+          "revenue_k",
+          "region"
+        ],
+        "hypothesis": "Revenue differs across regions"
+      },
+      {
+        "name": "vif",
+        "variables": [
+          "store_size_sqft",
+          "marketing_spend_k",
+          "avg_price_index",
+          "promo_days",
+          "stockout_rate",
+          "foot_traffic"
+        ],
+        "hypothesis": "Multicollinearity among numeric features"
+      }
+    ],
+    "ml_algorithms": [
+      {
+        "name": "linear_regression",
+        "role": "baseline"
+      },
+      {
+        "name": "ridge",
+        "role": "candidate"
+      },
+      {
+        "name": "random_forest",
+        "role": "candidate"
+      },
+      {
+        "name": "lightgbm",
+        "role": "candidate"
+      }
+    ],
+    "preprocessing_steps": [
+      {
+        "step": "drop_duplicates",
+        "applied": true
+      },
+      {
+        "step": "impute_store_median",
+        "applied": true
+      },
+      {
+        "step": "fix_outliers",
+        "columns": [
+          "revenue_k"
+        ],
+        "applied": true
+      },
+      {
+        "step": "one_hot_encode",
+        "columns": [
+          "region",
+          "quarter"
+        ],
+        "applied": false
+      },
+      {
+        "step": "standard_scale",
+        "columns": [
+          "store_size_sqft",
+          "marketing_spend_k",
+          "avg_price_index",
+          "promo_days",
+          "stockout_rate",
+          "foot_traffic"
+        ],
+        "applied": false
+      }
+    ],
+    "evaluation_metrics": {
+      "primary": "rmse",
+      "secondary": [
+        "mae",
+        "r2",
+        "mape"
+      ],
+      "cv": {
+        "strategy": "kfold",
+        "folds": 5
+      },
+      "split": {
+        "strategy": "random",
+        "test_size": 0.2
+      },
+      "random_state": 42
+    }
+  },
+  "structured_dataset_path": "tests/fixtures/agent3/data/sales_preprocessed.csv",
+  "analytics_results": null,
+  "errors": [],
+  "warnings": []
+}

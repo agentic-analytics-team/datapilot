@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+uploads/
+outputs/
+artifacts/
+backups/
+.pytest_cache/
+.mypy_cache/
+data/memory/
+docs/

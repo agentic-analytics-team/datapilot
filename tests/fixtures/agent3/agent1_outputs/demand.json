@@ -1,0 +1,74 @@
+{
+  "agent": "business_data_understanding",
+  "schema_version": "1.0",
+  "business_question": "What will daily demand look like over the next 90 days?",
+  "business_objective": "Forecast daily unit demand and quantify trend, weekly and yearly seasonality, and promo lift.",
+  "data_profile": {
+    "rows": 899,
+    "columns": 5,
+    "dtypes": {
+      "date": "str",
+      "daily_units": "float64",
+      "promo_flag": "int64",
+      "avg_temp_c": "float64",
+      "price": "float64"
+    },
+    "numeric_columns": [
+      "daily_units",
+      "promo_flag",
+      "avg_temp_c",
+      "price"
+    ],
+    "categorical_columns": [
+      "date"
+    ],
+    "missing_pct": {
+      "daily_units": 0.89
+    },
+    "duplicate_rows": 0,
+    "unique_counts": {
+      "date": 899,
+      "daily_units": 736,
+      "promo_flag": 2,
+      "avg_temp_c": 298,
+      "price": 84
+    },
+    "memory_mb": 0.082
+  },
+  "data_quality_issues": [
+    {
+      "issue": "missing_values",
+      "column": "daily_units",
+      "count": 8,
+      "pct": 0.89,
+      "severity": "low"
+    },
+    {
+      "issue": "extreme_outliers",
+      "column": "daily_units",
+      "count": 4,
+      "pct": 0.44,
+      "severity": "medium"
+    },
+    {
+      "issue": "missing_dates",
+      "column": "date",
+      "count": 13,
+      "pct": 1.43,
+      "severity": "medium"
+    }
+  ],
+  "target_variable": "daily_units",
+  "problem_type": "time_series",
+  "relevant_features": [
+    "promo_flag",
+    "avg_temp_c",
+    "price"
+  ],
+  "excluded_columns": [
+    {
+      "column": "date",
+      "reason": "time index"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Install only when plans request these algorithms.
+xgboost>=2
+lightgbm>=4.3

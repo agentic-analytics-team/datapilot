@@ -1,0 +1,302 @@
+{
+  "run_id": "fx-neg-target_not_in_dataset",
+  "scenario": "churn",
+  "user_input": {
+    "business_question": "Why are customers leaving, and which customers are most likely to churn next?",
+    "dataset_path": "tests/fixtures/agent3/data/churn_raw.csv"
+  },
+  "agent1_output": {
+    "agent": "business_data_understanding",
+    "schema_version": "1.0",
+    "business_question": "Why are customers leaving, and which customers are most likely to churn next?",
+    "business_objective": "Identify churn drivers and build a model that ranks customers by churn risk.",
+    "data_profile": {
+      "rows": 5050,
+      "columns": 11,
+      "dtypes": {
+        "customer_id": "str",
+        "tenure_months": "int64",
+        "contract": "str",
+        "internet_service": "str",
+        "monthly_charges": "float64",
+        "total_charges": "object",
+        "support_tickets": "int64",
+        "tech_support": "str",
+        "payment_method": "str",
+        "senior_citizen": "int64",
+        "churn": "int64"
+      },
+      "numeric_columns": [
+        "tenure_months",
+        "monthly_charges",
+        "support_tickets",
+        "senior_citizen",
+        "churn"
+      ],
+      "categorical_columns": [
+        "customer_id",
+        "contract",
+        "internet_service",
+        "total_charges",
+        "tech_support",
+        "payment_method"
+      ],
+      "missing_pct": {
+        "monthly_charges": 3.09
+      },
+      "duplicate_rows": 50,
+      "unique_counts": {
+        "customer_id": 5000,
+        "tenure_months": 72,
+        "contract": 3,
+        "internet_service": 3,
+        "monthly_charges": 3453,
+        "total_charges": 4902,
+        "support_tickets": 7,
+        "tech_support": 2,
+        "payment_method": 4,
+        "senior_citizen": 2,
+        "churn": 2
+      },
+      "memory_mb": 1.793
+    },
+    "data_quality_issues": [
+      {
+        "issue": "missing_values",
+        "column": "monthly_charges",
+        "count": 156,
+        "pct": 3.09,
+        "severity": "medium"
+      },
+      {
+        "issue": "duplicate_rows",
+        "column": null,
+        "count": 50,
+        "pct": 0.99,
+        "severity": "low"
+      },
+      {
+        "issue": "numeric_stored_as_text",
+        "column": "total_charges",
+        "count": 50,
+        "pct": 0.99,
+        "severity": "medium"
+      },
+      {
+        "issue": "extreme_outliers",
+        "column": "monthly_charges",
+        "count": 7,
+        "pct": 0.14,
+        "severity": "medium"
+      }
+    ],
+    "target_variable": "nonexistent_col",
+    "problem_type": "classification",
+    "relevant_features": [
+      "tenure_months",
+      "contract",
+      "internet_service",
+      "monthly_charges",
+      "total_charges",
+      "support_tickets",
+      "tech_support",
+      "payment_method",
+      "senior_citizen"
+    ],
+    "excluded_columns": [
+      {
+        "column": "customer_id",
+        "reason": "identifier, not predictive"
+      }
+    ]
+  },
+  "agent2_output": {
+    "agent": "analysis_planning",
+    "schema_version": "1.0",
+    "analysis_plan": [
+      {
+        "step": 1,
+        "id": "eda_overview",
+        "type": "eda",
+        "description": "Summary stats, distributions, class balance, missingness",
+        "params": {}
+      },
+      {
+        "step": 2,
+        "id": "eda_target",
+        "type": "eda",
+        "description": "Churn rate by contract, internet_service, payment_method",
+        "params": {}
+      },
+      {
+        "step": 3,
+        "id": "stat_tests",
+        "type": "statistical_test",
+        "description": "Test association of each categorical and numeric feature with churn",
+        "params": {}
+      },
+      {
+        "step": 4,
+        "id": "collinearity",
+        "type": "statistical_test",
+        "description": "Check VIF; total_charges expected to correlate with tenure*monthly",
+        "params": {}
+      },
+      {
+        "step": 5,
+        "id": "preprocess_remaining",
+        "type": "preprocessing",
+        "description": "One-hot encode categoricals, scale numerics (inside Pipeline)",
+        "params": {}
+      },
+      {
+        "step": 6,
+        "id": "train_models",
+        "type": "model_training",
+        "description": "Train baseline and candidates with stratified CV",
+        "params": {}
+      },
+      {
+        "step": 7,
+        "id": "evaluate",
+        "type": "evaluation",
+        "description": "Hold-out metrics, confusion matrix, ROC and PR curves",
+        "params": {}
+      },
+      {
+        "step": 8,
+        "id": "compare",
+        "type": "evaluation",
+        "description": "Rank models on primary metric, justify the best",
+        "params": {}
+      },
+      {
+        "step": 9,
+        "id": "viz",
+        "type": "visualization",
+        "description": "Churn by segment, correlation heatmap, importances, ROC/PR, confusion matrix",
+        "params": {}
+      }
+    ],
+    "statistical_techniques": [
+      {
+        "name": "chi_square_independence",
+        "variables": [
+          "contract",
+          "churn"
+        ],
+        "hypothesis": "Contract type is associated with churn"
+      },
+      {
+        "name": "chi_square_independence",
+        "variables": [
+          "internet_service",
+          "churn"
+        ],
+        "hypothesis": "Internet service type is associated with churn"
+      },
+      {
+        "name": "mann_whitney_u",
+        "variables": [
+          "tenure_months",
+          "churn"
+        ],
+        "hypothesis": "Tenure differs between churned and retained"
+      },
+      {
+        "name": "t_test_welch",
+        "variables": [
+          "monthly_charges",
+          "churn"
+        ],
+        "hypothesis": "Monthly charges differ between churned and retained"
+      },
+      {
+        "name": "vif",
+        "variables": [
+          "tenure_months",
+          "monthly_charges",
+          "total_charges",
+          "support_tickets",
+          "senior_citizen"
+        ],
+        "hypothesis": "Multicollinearity among numeric features"
+      }
+    ],
+    "ml_algorithms": [
+      {
+        "name": "logistic_regression",
+        "role": "baseline"
+      },
+      {
+        "name": "random_forest",
+        "role": "candidate"
+      },
+      {
+        "name": "xgboost",
+        "role": "candidate"
+      }
+    ],
+    "preprocessing_steps": [
+      {
+        "step": "drop_duplicates",
+        "applied": true
+      },
+      {
+        "step": "impute_median",
+        "applied": true
+      },
+      {
+        "step": "winsorize",
+        "columns": [
+          "monthly_charges"
+        ],
+        "applied": true
+      },
+      {
+        "step": "one_hot_encode",
+        "columns": [
+          "contract",
+          "internet_service",
+          "tech_support",
+          "payment_method"
+        ],
+        "applied": false
+      },
+      {
+        "step": "standard_scale",
+        "columns": [
+          "tenure_months",
+          "monthly_charges",
+          "total_charges",
+          "support_tickets",
+          "senior_citizen"
+        ],
+        "applied": false
+      }
+    ],
+    "evaluation_metrics": {
+      "primary": "roc_auc",
+      "secondary": [
+        "f1",
+        "precision",
+        "recall",
+        "pr_auc",
+        "accuracy"
+      ],
+      "cv": {
+        "strategy": "stratified_kfold",
+        "folds": 5
+      },
+      "split": {
+        "strategy": "stratified",
+        "test_size": 0.2
+      },
+      "random_state": 42
+    }
+  },
+  "structured_dataset_path": "tests/fixtures/agent3/data/churn_preprocessed.csv",
+  "analytics_results": null,
+  "errors": [],
+  "warnings": []
+}

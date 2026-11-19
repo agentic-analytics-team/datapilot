@@ -1,0 +1,7 @@
+# Optional report architecture backends. The default local pipeline needs neither.
+chromadb>=1.0
+pypdf>=5.0
+# Preserve compatibility with the project's tested Pydantic 2.13 environment.
+pydantic>=2.13,<2.14
+pydantic-settings>=2.0,<2.16
+kubernetes>=28,<37

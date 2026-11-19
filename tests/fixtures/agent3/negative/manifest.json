@@ -1,0 +1,62 @@
+[
+  {
+    "case": "missing_problem_type",
+    "file": "tests/fixtures/agent3/negative/missing_problem_type.json",
+    "expect": "InputContractError",
+    "note": "required field absent"
+  },
+  {
+    "case": "target_not_in_dataset",
+    "file": "tests/fixtures/agent3/negative/target_not_in_dataset.json",
+    "expect": "InputContractError",
+    "note": "target column missing from dataset"
+  },
+  {
+    "case": "unknown_algorithm",
+    "file": "tests/fixtures/agent3/negative/unknown_algorithm.json",
+    "expect": "skip_and_warn",
+    "note": "unknown algorithm skipped, closest registry match suggested, others still run"
+  },
+  {
+    "case": "unsupported_metric",
+    "file": "tests/fixtures/agent3/negative/unsupported_metric.json",
+    "expect": "warn_and_continue",
+    "note": "unsupported metric dropped with warning"
+  },
+  {
+    "case": "unsupported_plan_step",
+    "file": "tests/fixtures/agent3/negative/unsupported_plan_step.json",
+    "expect": "skip_and_warn",
+    "note": "unsupported plan step must not crash the run"
+  },
+  {
+    "case": "single_class_target",
+    "file": "tests/fixtures/agent3/negative/single_class_target.json",
+    "expect": "InputContractError",
+    "note": "classification target has one class"
+  },
+  {
+    "case": "all_nan_feature",
+    "file": "tests/fixtures/agent3/negative/all_nan_feature.json",
+    "expect": "warn_and_continue",
+    "note": "all-NaN feature dropped with warning"
+  },
+  {
+    "case": "leakage_feature",
+    "file": "tests/fixtures/agent3/negative/leakage_feature.json",
+    "expect": "warn_and_continue",
+    "note": "near-perfect predictor flagged as leakage and excluded/flagged"
+  },
+  {
+    "case": "id_like_feature",
+    "file": "tests/fixtures/agent3/negative/id_like_feature.json",
+    "expect": "warn_and_continue",
+    "note": "ID-like column flagged and excluded"
+  },
+  {
+    "case": "tiny_dataset",
+    "file": "tests/fixtures/agent3/negative/tiny_dataset.json",
+    "expect": "warn_and_continue",
+    "note": "60 rows: reduce CV folds, warn about reliability"
+  }
+]

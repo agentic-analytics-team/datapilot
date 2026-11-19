@@ -1,0 +1,91 @@
+{
+  "agent": "business_data_understanding",
+  "schema_version": "1.0",
+  "business_question": "What distinct customer segments do we have, and how should we treat each?",
+  "business_objective": "Segment customers by RFM-style behavior to enable targeted retention and marketing.",
+  "data_profile": {
+    "rows": 3030,
+    "columns": 9,
+    "dtypes": {
+      "customer_id": "str",
+      "recency_days": "int64",
+      "frequency": "int64",
+      "total_spend": "float64",
+      "avg_order_value": "float64",
+      "category_diversity": "int64",
+      "discount_usage_rate": "float64",
+      "tenure_months": "int64",
+      "support_contacts": "int64"
+    },
+    "numeric_columns": [
+      "recency_days",
+      "frequency",
+      "total_spend",
+      "avg_order_value",
+      "category_diversity",
+      "discount_usage_rate",
+      "tenure_months",
+      "support_contacts"
+    ],
+    "categorical_columns": [
+      "customer_id"
+    ],
+    "missing_pct": {
+      "avg_order_value": 2.01
+    },
+    "duplicate_rows": 30,
+    "unique_counts": {
+      "customer_id": 3000,
+      "recency_days": 478,
+      "frequency": 44,
+      "total_spend": 2953,
+      "avg_order_value": 2473,
+      "category_diversity": 8,
+      "discount_usage_rate": 867,
+      "tenure_months": 58,
+      "support_contacts": 7
+    },
+    "memory_mb": 0.364
+  },
+  "data_quality_issues": [
+    {
+      "issue": "missing_values",
+      "column": "avg_order_value",
+      "count": 61,
+      "pct": 2.01,
+      "severity": "low"
+    },
+    {
+      "issue": "duplicate_rows",
+      "column": null,
+      "count": 30,
+      "pct": 0.99,
+      "severity": "low"
+    },
+    {
+      "issue": "extreme_outliers",
+      "column": "avg_order_value",
+      "count": 1,
+      "pct": 0.03,
+      "severity": "medium"
+    }
+  ],
+  "target_variable": null,
+  "problem_type": "clustering",
+  "relevant_features": [
+    "recency_days",
+    "frequency",
+    "total_spend",
+    "avg_order_value",
+    "category_diversity",
+    "discount_usage_rate",
+    "tenure_months",
+    "support_contacts"
+  ],
+  "excluded_columns": [
+    {
+      "column": "customer_id",
+      "reason": "identifier"
+    }
+  ]
+}
